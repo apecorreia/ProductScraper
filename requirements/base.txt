@@ -1,0 +1,7 @@
+# Shared dependencies (scraper + future API)
+SQLAlchemy==2.0.36
+psycopg2-binary==2.9.10
+alembic==1.14.0
+pydantic-settings==2.7.0
+python-dotenv==1.0.1
+flask==3.1.0

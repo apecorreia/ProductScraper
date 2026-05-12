@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProductScraper Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+  <style>
+    @keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:.4} }
+    .pulse-dot { animation: pulse-dot 1.5s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+
+<!-- Header -->
+<header class="bg-white border-b border-slate-200 px-8 py-4 flex items-center justify-between sticky top-0 z-10 shadow-sm">
+  <div class="flex items-center gap-3">
+    <svg class="w-6 h-6 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 010 3.75H5.625a1.875 1.875 0 010-3.75z"/>
+    </svg>
+    <span class="text-lg font-bold text-slate-800">ProductScraper</span>
+  </div>
+  <div class="flex items-center gap-4">
+    <span id="db-badge" class="text-xs px-3 py-1.5 rounded-full bg-slate-100 text-slate-500 font-medium">DB —</span>
+    <span id="last-update" class="text-xs text-slate-400">—</span>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-6 py-8 space-y-10">
+
+  <!-- Spider Controls -->
+  <section>
+    <div class="flex items-center justify-between mb-5">
+      <h2 class="text-xs font-semibold uppercase tracking-widest text-slate-400">Spider Control</h2>
+      <button id="btn-all" onclick="runSpider('all')"
+        class="flex items-center gap-2 px-5 py-2.5 bg-indigo-600 text-white rounded-lg text-sm font-semibold hover:bg-indigo-700 active:scale-95 transition-all shadow-sm">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>
+        </svg>
+        Run All
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+      <!-- Continente -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col gap-5 shadow-sm">
+        <div class="flex items-start justify-between">
+          <div>
+            <h3 class="font-bold text-slate-800 text-base">Continente</h3>
+            <p class="text-xs text-slate-400 mt-0.5">continente.pt</p>
+          </div>
+          <span id="badge-continente" class="text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 font-medium">Idle</span>
+        </div>
+        <div class="space-y-2.5 text-sm">
+          <div class="flex justify-between items-center">
+            <span class="text-slate-500">Products in DB</span>
+            <span id="prod-continente" class="font-semibold text-slate-800">—</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-slate-500">Scraped today</span>
+            <span id="today-continente" class="font-semibold text-slate-800">—</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-slate-500">Discounts today</span>
+            <span id="disc-continente" class="font-semibold text-indigo-600">—</span>
+          </div>
+        </div>
+        <div id="progress-continente" class="hidden">
+          <p id="progress-text-continente" class="text-xs text-slate-400 mb-2"></p>
+          <div class="w-full bg-slate-100 rounded-full h-1.5">
+            <div id="progress-bar-continente" class="bg-indigo-500 h-1.5 rounded-full transition-all duration-700" style="width:0%"></div>
+          </div>
+        </div>
+        <button id="btn-continente" onclick="runSpider('continente')"
+          class="mt-auto w-full py-2.5 rounded-xl text-sm font-semibold bg-slate-900 text-white hover:bg-slate-700 active:scale-95 transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+          Run
+        </button>
+      </div>
+
+      <!-- Pingo Doce -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col gap-5 shadow-sm">
+        <div class="flex items-start justify-between">
+          <div>
+            <h3 class="font-bold text-slate-800 text-base">Pingo Doce</h3>
+            <p class="text-xs text-slate-400 mt-0.5">pingodoce.pt</p>
+          </div>
+          <span id="badge-pingo_doce" class="text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 font-medium">Idle</span>
+        </div>
+        <div class="space-y-2.5 text-sm">
+          <div class="flex justify-between items-center">
+            <span class="text-slate-500">Products in DB</span>
+            <span id="prod-pingo_doce" class="font-semibold text-slate-800">—</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-slate-500">Scraped today</span>
+            <span id="today-pingo_doce" class="font-semibold text-slate-800">—</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-slate-500">Discounts today</span>
+            <span id="disc-pingo_doce" class="font-semibold text-indigo-600">—</span>
+          </div>
+        </div>
+        <div id="progress-pingo_doce" class="hidden">
+          <p id="progress-text-pingo_doce" class="text-xs text-slate-400 mb-2"></p>
+          <div class="w-full bg-slate-100 rounded-full h-1.5">
+            <div id="progress-bar-pingo_doce" class="bg-sky-500 h-1.5 rounded-full transition-all duration-700" style="width:0%"></div>
+          </div>
+        </div>
+        <button id="btn-pingo_doce" onclick="runSpider('pingo_doce')"
+          class="mt-auto w-full py-2.5 rounded-xl text-sm font-semibold bg-slate-900 text-white hover:bg-slate-700 active:scale-95 transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+          Run
+        </button>
+      </div>
+
+      <!-- Auchan -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col gap-5 shadow-sm">
+        <div class="flex items-start justify-between">
+          <div>
+            <h3 class="font-bold text-slate-800 text-base">Auchan</h3>
+            <p class="text-xs text-slate-400 mt-0.5">auchan.pt</p>
+          </div>
+          <span id="badge-auchan" class="text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 font-medium">Idle</span>
+        </div>
+        <div class="space-y-2.5 text-sm">
+          <div class="flex justify-between items-center">
+            <span class="text-slate-500">Products in DB</span>
+            <span id="prod-auchan" class="font-semibold text-slate-800">—</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-slate-500">Scraped today</span>
+            <span id="today-auchan" class="font-semibold text-slate-800">—</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-slate-500">Discounts today</span>
+            <span id="disc-auchan" class="font-semibold text-indigo-600">—</span>
+          </div>
+        </div>
+        <div id="progress-auchan" class="hidden">
+          <p id="progress-text-auchan" class="text-xs text-slate-400 mb-2"></p>
+          <div class="w-full bg-slate-100 rounded-full h-1.5">
+            <div id="progress-bar-auchan" class="bg-amber-500 h-1.5 rounded-full transition-all duration-700" style="width:0%"></div>
+          </div>
+        </div>
+        <button id="btn-auchan" onclick="runSpider('auchan')"
+          class="mt-auto w-full py-2.5 rounded-xl text-sm font-semibold bg-slate-900 text-white hover:bg-slate-700 active:scale-95 transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+          Run
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Summary Stats -->
+  <section>
+    <h2 class="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-5">Database Overview</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <p class="text-xs text-slate-500 font-medium uppercase tracking-wide">Total Products</p>
+        <p id="stat-total" class="text-3xl font-bold text-slate-800 mt-2">—</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <p class="text-xs text-slate-500 font-medium uppercase tracking-wide">Scraped Today</p>
+        <p id="stat-today" class="text-3xl font-bold text-slate-800 mt-2">—</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <p class="text-xs text-slate-500 font-medium uppercase tracking-wide">Discounts Today</p>
+        <p id="stat-discounts" class="text-3xl font-bold text-indigo-600 mt-2">—</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <p class="text-xs text-slate-500 font-medium uppercase tracking-wide">Stores Active</p>
+        <p id="stat-stores" class="text-3xl font-bold text-slate-800 mt-2">3</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chart + Runs -->
+  <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+
+    <!-- Bar chart -->
+    <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+      <h2 class="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-5">Products by Store</h2>
+      <canvas id="chart-stores"></canvas>
+    </div>
+
+    <!-- Recent Runs -->
+    <div class="lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+      <h2 class="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-5">Recent Runs</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-slate-100">
+              <th class="text-left pb-3 text-xs font-semibold text-slate-400 uppercase tracking-wide">Store</th>
+              <th class="text-left pb-3 text-xs font-semibold text-slate-400 uppercase tracking-wide">Started</th>
+              <th class="text-right pb-3 text-xs font-semibold text-slate-400 uppercase tracking-wide">Duration</th>
+              <th class="text-right pb-3 text-xs font-semibold text-slate-400 uppercase tracking-wide">Items</th>
+              <th class="text-right pb-3 text-xs font-semibold text-slate-400 uppercase tracking-wide">Status</th>
+            </tr>
+          </thead>
+          <tbody id="runs-tbody">
+            <tr><td colspan="5" class="py-8 text-center text-slate-300 text-sm">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script>
+const SPIDERS = ['continente', 'pingo_doce', 'auchan'];
+const STORE_NAMES = {
+  'continente': 'Continente',
+  'pingo doce': 'Pingo Doce',
+  'pingo_doce': 'Pingo Doce',
+  'auchan': 'Auchan',
+};
+const BAR_COLORS = ['#4f46e5', '#0ea5e9', '#f59e0b'];
+
+let chart = null;
+
+// ── Helpers ────────────────────────────────────────────────
+function fmt(n) {
+  if (n == null || n === '') return '—';
+  return Number(n).toLocaleString('pt-PT');
+}
+
+function fmtDuration(s) {
+  if (s == null) return '—';
+  if (s < 60) return `${s}s`;
+  const m = Math.floor(s / 60), r = s % 60;
+  return r > 0 ? `${m}m ${r}s` : `${m}m`;
+}
+
+function fmtDate(iso) {
+  if (!iso) return '—';
+  return new Date(iso).toLocaleString('pt-PT', {
+    day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit'
+  });
+}
+
+// ── Spider card updates ────────────────────────────────────
+function updateCard(spider, state, progress) {
+  const badge     = document.getElementById(`badge-${spider}`);
+  const btn       = document.getElementById(`btn-${spider}`);
+  const progEl    = document.getElementById(`progress-${spider}`);
+  const progText  = document.getElementById(`progress-text-${spider}`);
+  const progBar   = document.getElementById(`progress-bar-${spider}`);
+
+  // Badge
+  const isRunning = state.state === 'running';
+  const isFailed  = state.state === 'done' && state.ok === false;
+
+  if (isRunning) {
+    badge.textContent = 'Running';
+    badge.className = 'text-xs px-2.5 py-1 rounded-full bg-blue-100 text-blue-700 font-medium pulse-dot';
+  } else if (isFailed) {
+    badge.textContent = 'Failed';
+    badge.className = 'text-xs px-2.5 py-1 rounded-full bg-red-100 text-red-600 font-medium';
+  } else if (state.state === 'done') {
+    badge.textContent = 'Done';
+    badge.className = 'text-xs px-2.5 py-1 rounded-full bg-green-100 text-green-700 font-medium';
+  } else {
+    badge.textContent = 'Idle';
+    badge.className = 'text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 font-medium';
+  }
+
+  btn.disabled = isRunning;
+
+  // Progress bar (only visible while running)
+  if (isRunning && progress) {
+    const p = progress[spider] || {};
+    let done = 0, total = 0, label = '';
+
+    if (spider === 'auchan') {
+      const dict = p.categories_dict || {};
+      total = Object.keys(dict).length;
+      done  = (p.categories_scraped || []).length;
+      label = total > 0 ? `${done} / ${total} categories` : `${done} categories scraped`;
+    } else {
+      // categories_scraped is unreliable for continente/pingo_doce;
+      // use subcategories_scraped as the real progress source
+      const subs = p.subcategories_scraped || {};
+      const catsWithProgress = Object.keys(subs).length;
+      const totalSubs = Object.values(subs).reduce((a, b) => a + b.length, 0);
+      done  = totalSubs;
+      total = done > 0 ? done + Math.max(5, Math.round(done * 0.1)) : 1;
+      label = `${catsWithProgress} categories · ${totalSubs} subcategories scraped`;
+    }
+
+    const pct = total > 0 ? Math.min(95, Math.round((done / total) * 100)) : 5;
+    const elapsed = state.elapsed_s != null ? ` · ${fmtDuration(state.elapsed_s)}` : '';
+
+    progEl.classList.remove('hidden');
+    progText.textContent = label + elapsed;
+    progBar.style.width = `${pct}%`;
+  } else {
+    progEl.classList.add('hidden');
+  }
+}
+
+// ── Run button ─────────────────────────────────────────────
+async function runSpider(spider) {
+  try {
+    await fetch('/api/run', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ spider }),
+    });
+    await fetchStatus();
+  } catch (e) {
+    console.error('Run failed:', e);
+  }
+}
+
+// ── Poll status ────────────────────────────────────────────
+async function fetchStatus() {
+  try {
+    const res  = await fetch('/api/status');
+    const data = await res.json();
+
+    SPIDERS.forEach(s => updateCard(s, data.runners[s] || { state: 'idle' }, data.progress));
+
+    // Re-enable "Run All" if no spider is running
+    const anyRunning = SPIDERS.some(s => (data.runners[s] || {}).state === 'running');
+    document.getElementById('btn-all').disabled = anyRunning;
+
+    document.getElementById('last-update').textContent =
+      'Updated ' + new Date().toLocaleTimeString('pt-PT');
+  } catch (e) {
+    console.error('Status fetch error:', e);
+  }
+}
+
+// ── Poll metrics ───────────────────────────────────────────
+async function fetchMetrics() {
+  try {
+    const res  = await fetch('/api/metrics');
+    const data = await res.json();
+
+    if (!data.ok) {
+      document.getElementById('db-badge').textContent = 'DB Error';
+      document.getElementById('db-badge').className =
+        'text-xs px-3 py-1.5 rounded-full bg-red-100 text-red-600 font-medium';
+      return;
+    }
+
+    document.getElementById('db-badge').textContent = 'DB Connected';
+    document.getElementById('db-badge').className =
+      'text-xs px-3 py-1.5 rounded-full bg-green-100 text-green-700 font-medium';
+
+    // Summary totals
+    const totalProd = Object.values(data.product_counts || {}).reduce((a, b) => a + b, 0);
+    const totalToday = Object.values(data.today_snapshots || {}).reduce((a, b) => a + b, 0);
+    const totalDisc  = Object.values(data.discounts_today || {}).reduce((a, b) => a + b, 0);
+
+    document.getElementById('stat-total').textContent     = fmt(totalProd);
+    document.getElementById('stat-today').textContent     = fmt(totalToday);
+    document.getElementById('stat-discounts').textContent = fmt(totalDisc);
+
+    // Per-store metrics on cards
+    // DB stores "pingo doce" (with space); spider key is "pingo_doce"
+    const lookup = (obj, spider) => {
+      return obj[spider] ?? obj[spider.replace('_', ' ')] ?? 0;
+    };
+
+    SPIDERS.forEach(s => {
+      document.getElementById(`prod-${s}`).textContent  = fmt(lookup(data.product_counts, s)) || '—';
+      document.getElementById(`today-${s}`).textContent = fmt(lookup(data.today_snapshots, s)) || '—';
+      document.getElementById(`disc-${s}`).textContent  = fmt(lookup(data.discounts_today, s)) || '—';
+    });
+
+    // Chart
+    renderChart(data.product_counts || {});
+
+    // Runs table
+    renderRunsTable(data.runs || []);
+
+  } catch (e) {
+    console.error('Metrics fetch error:', e);
+  }
+}
+
+// ── Chart ──────────────────────────────────────────────────
+function renderChart(counts) {
+  const labels = Object.keys(counts).map(k => STORE_NAMES[k] || k);
+  const values = Object.values(counts);
+
+  const ctx = document.getElementById('chart-stores').getContext('2d');
+  if (!chart) {
+    chart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [{
+          data: values,
+          backgroundColor: BAR_COLORS.slice(0, labels.length),
+          borderRadius: 8,
+          borderSkipped: false,
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false }, tooltip: {
+          callbacks: { label: ctx => ' ' + fmt(ctx.parsed.y) + ' products' }
+        }},
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: { callback: v => fmt(v) },
+            grid: { color: '#f1f5f9' },
+            border: { display: false },
+          },
+          x: { grid: { display: false }, border: { display: false } }
+        }
+      }
+    });
+  } else {
+    chart.data.labels = labels;
+    chart.data.datasets[0].data = values;
+    chart.update();
+  }
+}
+
+// ── Runs table ─────────────────────────────────────────────
+function renderRunsTable(runs) {
+  const tbody = document.getElementById('runs-tbody');
+
+  if (!runs.length) {
+    tbody.innerHTML =
+      '<tr><td colspan="5" class="py-8 text-center text-slate-300">No runs yet</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = runs.map(r => {
+    const name   = STORE_NAMES[r.store] || r.store || '—';
+    const statusMap = {
+      completed:   '<span class="inline-flex items-center gap-1 text-green-600 font-medium"><svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>done</span>',
+      running:     '<span class="text-blue-600 font-medium pulse-dot">● running</span>',
+      interrupted: '<span class="text-amber-500 font-medium">⚠ interrupted</span>',
+      failed:      '<span class="text-red-500 font-medium">✗ failed</span>',
+    };
+    const status = statusMap[r.status] || `<span class="text-slate-400">${r.status}</span>`;
+
+    return `
+      <tr class="border-b border-slate-50 hover:bg-slate-50 transition-colors">
+        <td class="py-3 font-medium text-slate-800">${name}</td>
+        <td class="py-3 text-slate-500 text-xs">${fmtDate(r.started_at)}</td>
+        <td class="py-3 text-right text-slate-500">${fmtDuration(r.duration_s)}</td>
+        <td class="py-3 text-right font-medium text-slate-700">${fmt(r.items_scraped)}</td>
+        <td class="py-3 text-right">${status}</td>
+      </tr>`;
+  }).join('');
+}
+
+// ── Boot ───────────────────────────────────────────────────
+fetchStatus();
+fetchMetrics();
+setInterval(fetchStatus, 3000);
+setInterval(fetchMetrics, 15000);
+</script>
+
+</body>
+</html>

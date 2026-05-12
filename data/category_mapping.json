@@ -1,0 +1,180 @@
+{
+  "category_mapping": {
+    "Produtos Frescos": [
+      "frescos", "frutas-e-legumes-12", "talho-13", "peixaria-14",
+      "charcutaria-15", "padaria-e-pastelaria-16", "frigorifico-20",
+      "frutas-e-vegetais", "take-away", "takeaway",
+      "talho", "peixaria", "padaria-e-pastelaria", "charcutariaqueijos"
+    ],
+    "Laticínios Ovos e Natas": [
+      "laticinios-e-ovos", "leite-ovos-e-natas-19", "leite-natas-e-ovos",
+      "manteigamargarinanatas", "iogurtessobremesas", "leitebebidasvegetais",
+      "ovos"
+    ],
+    "Congelados": ["congelados-18"],
+    "Mercearia": [
+      "mercearia-11", "alternativas-alimentares-21", "alimentacao",
+      "alternativasalimentares", "cafechaachocolatados", "bolachascereaisguloseimas"
+    ],
+    "Bebidas e Garrafeira": [
+      "bebidas-22", "aguassumosrefrigerantes",
+      "cervejassidras", "cervejas-e-sidras",
+      "espirituosas", "bebidas-e-garrafeira",
+      "vinhos", "bebidas"
+    ],
+    "Bio Eco e Saudável": [
+      "bio-eco-e-saudavel", "biologicos-e-alternativas", "bio-e-saudavel"
+    ],
+    "Limpeza": [
+      "limpeza-e-cuidados-do-lar"
+    ],
+    "Beleza e Higiene": [
+      "higiene-e-beleza-24", "saude-e-bem-estar", "higiene-pessoal-e-beleza",
+      "parafarmacia", "higienepessoalbeleza"
+    ],
+    "Bebé": ["infantil-23", "bebecrianca", "o-mundo-do-bebe"],
+    "Animais": ["animais-27"],
+    "Casa Bricolage e Jardim": [
+      "casa-26", "automovel-e-bricolage", "tecnologia-e-eletrodomesticos",
+      "casaeletrodomesticos"
+    ],
+    "Livraria e Papelaria": [
+      "livraria-28", "papelaria-e-livraria", "bazar", "regresso-as-aulas",
+      "livrariapapelaria", "livros"
+    ],
+    "Desporto e Malas de Viagem": [
+      "desporto-e-viagem", "viagem-desporto-e-outdoor", "desporto-roupa-e-viagem"
+    ],
+    "Brinquedos e Jogos": [
+      "brinquedos-e-videojogos"
+    ]
+  },
+  "sub_category_mapping": {
+    "Peixaria": [
+      "peixe", "marisco", "polvo-lula-pota-e-choco", "bacalhau",
+      "polvolulopotaechoco"
+    ],
+    "Talho": [
+      "carne", "hamburgueres-e-almondegas", "bovino-novilho-e-vitelao",
+      "frango-peru-e-pato", "vitelavitelaobovino", "aves"
+    ],
+    "Frutas": ["fruta", "frutasvegetais"],
+    "Legumes": [
+      "leguminosas", "cogumelos", "ervas-aromaticas-frescas", "vegetais"
+    ],
+    "Queijos": ["queijaria", "fatiadobola", "nacional"],
+    "Charcutaria": [
+      "fiambre", "chourico-e-chouricao", "alheira-e-farinheira",
+      "outros-enchidos-e-fumeiro", "salsichas", "presuntobacon",
+      "fiambremortadelachouricao", "chouricoalheirafarinheira",
+      "outrosenchidosfumeiro", "salmaofumadoespecialidades"
+    ],
+    "Padaria e Pastelaria": [
+      "padaria-fresca", "pao-embalado", "pao-e-bolos-embalados",
+      "pastelaria", "paonossapadaria", "pao", "paobolosembalados"
+    ],
+    "Leite, Ovos e Natas": [
+      "leite", "ovos", "natas-e-bechamel", "leite-fresco", "bebida-vegetal",
+      "natas-bechamel-e-chantilly", "manteigas-e-margarinas", "manteiga",
+      "produtos-lacteos", "bebidasvegetais"
+    ],
+    "Iogurtes": [],
+    "Congelados": [
+      "batata-frita-e-pure", "peixe-marisco-e-carne",
+      "salgados-folhados-e-pastelaria", "geladossobremesas"
+    ],
+    "Refeições Pré-Prontas": [
+      "refeicoes-prontas", "sopas-e-refeicoes-pre-preparadas",
+      "crocantes-panados-e-hamburgueres",
+      "refeicoessalgados", "sopasrefeicoesprepreparadas"
+    ],
+    "Gelados": [],
+    "Vegetariano e Vegan": ["alimentacao-vegetariana"],
+    "Cereais e Barras": [
+      "cereais-de-pequeno--almoco", "cereaisbarrasbolsasfruta"
+    ],
+    "Chocolate, Gomas e Rebuçados": ["chocolatesguloseimas", "batatasfritassnacksfrutossecos"],
+    "Arroz, Massa e Farinha": [
+      "farinha-e-fermento", "sementes-bagas-e-graos",
+      "arrozmassalegumes", "farinhafermentoacucar"
+    ],
+    "Azeite, Óleo e Vinagre": ["azeiteoleovinagre"],
+    "Bolachas, Biscoitos e Tostas": ["pao-e-tostas", "bolachasbiscoitos"],
+    "Conservas": ["compotasmelcremesbarrar"],
+    "Molhos, Temperos e Sal": ["temperosmolhos"],
+    "Sumos e Refrigerantes": [
+      "sumos-e-nectares", "smoothis-e-sumos-refrigerados", "ice-tea",
+      "sumosrefrigerantes"
+    ],
+    "Açúcar e Sobremesas": ["acucar-e-adocante"],
+    "Água": ["aguas"],
+    "Outras Bebidas": [
+      "bebidas-isotonicas", "bebidas-energeticas",
+      "energeticas", "bebidas-energeticas-e-isotonicas"
+    ],
+    "Vinhos": [
+      "vinho-branco", "vinho-tinto", "vinho-rose", "vinho-do-porto", "garrafeira"
+    ],
+    "Cervejas e Sidras": [],
+    "Bebidas Espirituosas": ["whisky-e-espirituosas"],
+    "Champanhe e Espumante": [],
+    "Café chá e Bebidas Solúveis": [
+      "cafe-cha-e-bebidas-soluveis", "chas-e-infusoes",
+      "cafe-cha-e-chocolate-soluvel"
+    ],
+    "Papel Higiénico": [
+      "papel-higienico-e-toalhitas", "papelhigienicolencostoalhitas",
+      "guardanaposroloscozinha"
+    ],
+    "Cuidados com o Corpo": [
+      "rosto", "cabelo", "maquilhagem", "champo-e-coloracao", "cuidados-solares",
+      "depilatorios", "desodorizantes", "gel-de-banho-e-sabonete",
+      "cuidados-capilares", "dermocosmetica", "perfumes-e-colonias",
+      "higiene-e-beleza", "suplementos", "perfumaria",
+      "maquilhagem-e-perfumes", "cuidadossolares", "maquilhagembeleza"
+    ],
+    "Higiene Oral": ["higieneoral"],
+    "Higiene Íntima": ["higiene-feminina", "incontinencia", "higieneintima"],
+    "Homem": [],
+    "Lenços e Cuidados de Saúde": [
+      "cuidados-de-saude", "lencos-de-papel"
+    ],
+    "Saúde e Bem-Estar": [
+      "acessorios-de-saude", "saude",
+      "nutricaodesportiva", "nutricao-desportiva", "suplementos-e-nutricao",
+      "suplementos-e-vitaminas", "cuidadossaude", "mnsrm",
+      "medicamentos-nao-sujeitos-receita-medica"
+    ],
+    "Limpeza da Casa": [
+      "limpeza-da-cozinha", "limpeza-casa-de-banho", "limpeza-geral",
+      "limpeza-e-lavandaria", "loica", "rolos-de-cozinha", "chao-e-superficies",
+      "limpeza-cozinha"
+    ],
+    "Acessórios de Limpeza": [
+      "sacos-e-baldes-do-lixo", "mopas-esfregonas-e-vassouras",
+      "panos-esfregoes-e-luvas", "produtos-de-papel"
+    ],
+    "Ambientadores": ["ambientadoresvelas"],
+    "Inseticidas": ["insecticidas"],
+    "Casa": [
+      "cozinha-e-mesa", "decoracao", "mobiliario",
+      "lavandaria-arrumacao-e-banho", "pequenos-domesticos",
+      "textil-lar", "limpeza-de-casa"
+    ],
+    "Jardim": ["jardinagem-e-plantas", "grelhadores-e-barbecues"],
+    "Bricolage e Automóvel": ["automovel-e-motos", "tintas-e-drogaria"],
+    "Cão": ["caes"],
+    "Gato": ["gatos"],
+    "Outros Animais": ["o-meu-pet"],
+    "Alimentação, Leites e Acessórios": ["alimentacao-leites-e-acessorios"],
+    "Fraldas e Toalhitas": ["fraldastoalhitas"],
+    "Banho e Higiene": ["cuidados-de-bebe", "banhohigiene"],
+    "Alimentação Infantil": [],
+    "Brinquedos": [
+      "construcoes", "bonecas", "veiculos-e-radio-controlo", "jogos", "puzzles"
+    ],
+    "Livros": ["livraria"],
+    "Papelaria": ["material-escolar"]
+  },
+  "category_subcategory_relationships": {}
+}

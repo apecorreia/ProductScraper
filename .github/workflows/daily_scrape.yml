@@ -1,0 +1,57 @@
+name: Daily Scrape
+
+on:
+  schedule:
+    # Runs at 02:00 UTC every day (03:00 Portugal summer / 02:00 winter)
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+    inputs:
+      spider:
+        description: "Run a single spider (leave blank for all)"
+        required: false
+        default: ""
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180  # 3h hard limit
+
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      SCRAPEOPS_API_KEY: ${{ secrets.SCRAPEOPS_API_KEY }}
+      CATEGORY_LIMIT: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements/scraper.txt
+
+      - name: Install Playwright browsers
+        run: playwright install chromium --with-deps
+
+      - name: Run migrations
+        run: alembic upgrade head
+
+      - name: Run spiders
+        run: |
+          if [ -n "${{ github.event.inputs.spider }}" ]; then
+            python app.py --spider ${{ github.event.inputs.spider }}
+          else
+            python app.py
+          fi
+
+      - name: Upload logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scrape-logs-${{ github.run_id }}
+          path: logs/
+          retention-days: 7
